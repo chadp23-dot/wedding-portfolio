@@ -107,8 +107,9 @@
         font-family: "Cormorant Garamond", serif; font-size: 1.7rem; font-weight: 700;
         color: var(--accent-ink); line-height: 1; min-width: 2rem;
       }
-      .cat-text { flex: 0 1 auto; min-width: 0; text-align: center; }
+      .cat-text { flex: 0 1 auto; min-width: 0; text-align: center; display: flex; flex-direction: column; align-items: center; }
       .cat-title { font-family: "Cormorant Garamond", serif; font-size: 1.6rem; font-weight: 600; line-height: 1.15; display: block; }
+      .cat-hook { display: block; margin-top: 0.2rem; font-family: "Jost", sans-serif; font-size: 1rem; font-weight: 500; line-height: 1.35; color: var(--ink-soft); }
       .cat-count {
         flex-shrink: 0; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.05em;
         border: 1.5px solid var(--line); border-radius: 999px; padding: 0.3rem 0.7rem;
@@ -151,14 +152,46 @@
       .scene-body { padding: 0.85rem 1rem 1rem; }
       .scene h3 { font-size: 1.4rem; }
 
-      /* ---------- Story: one line ---------- */
-      .story { padding: 2.2rem 0 0.2rem; }
-      .story .inner { max-width: 640px; margin: 0 auto; }
-      .story h2 { font-size: clamp(1.9rem, 5.5vw, 2.6rem); margin-bottom: 0.5rem; }
-      .story p { color: var(--ink-soft); font-size: 1.08rem; }
-      .story p strong { color: var(--ink); }
-      .story .skit span { display: block; margin-top: 0.35rem; }
-      .story .skit span:first-child { margin-top: 0; }
+      /* ---------- Story: the road, built as a route panel ---------- */
+      .story { padding: 2.4rem 0 0.4rem; }
+      .story-panel {
+        position: relative; overflow: hidden; max-width: 680px; margin: 0 auto;
+        background: #171208; color: #f3ecdd; border: 1px solid #3d3423;
+        border-radius: 20px; box-shadow: var(--shadow);
+        padding: 2rem 1.35rem 2.1rem; text-align: left;
+      }
+      .story-panel::before {
+        content: ""; position: absolute; top: 0; left: 0; right: 0; height: 6px;
+        background: #d9ab4e;
+      }
+      .story-kicker {
+        font-size: 0.82rem; font-weight: 600; letter-spacing: 0.18em;
+        text-transform: uppercase; color: #d9ab4e; margin-bottom: 0.55rem;
+      }
+      .story-panel h2 { color: #fff8ea; font-size: clamp(2.1rem, 8vw, 2.9rem); margin-bottom: 0.55rem; }
+      .story-lede { color: #c9bda3; font-size: 1.05rem; line-height: 1.55; max-width: 46ch; }
+      .stops { list-style: none; margin: 1.5rem 0 0; padding: 0; position: relative; }
+      .stops::before {
+        content: ""; position: absolute; left: 7px; top: 10px; bottom: 10px;
+        width: 2px; background: #3d3423;
+      }
+      .stop { position: relative; padding: 0 0 1.2rem 2rem; }
+      .stop:last-child { padding-bottom: 0; }
+      .stop::before {
+        content: ""; position: absolute; left: 0; top: 5px; width: 16px; height: 16px;
+        border-radius: 50%; background: #171208; border: 3px solid #d9ab4e;
+      }
+      .stop-label {
+        display: block; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.16em;
+        text-transform: uppercase; color: #d9ab4e; margin-bottom: 0.2rem;
+      }
+      .stop p { font-size: 1.06rem; line-height: 1.55; color: #f3ecdd; }
+      .stop-home::before { background: #d9ab4e; }
+      .stop-home p { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.45rem; font-weight: 600; line-height: 1.3; color: #fff8ea; }
+      @media (min-width: 720px) {
+        .story-panel { padding: 2.4rem 2.2rem 2.5rem; }
+        .stop p { font-size: 1.1rem; }
+      }
 
       /* ---------- Book ---------- */
       .book { padding: 2.2rem 0 3rem; }
@@ -176,6 +209,8 @@
         .cat-count { display: none; }
         .cat-num { display: none; }
         .cat-title { font-size: 1.5rem; }
+        .cat-hook { font-size: 0.98rem; }
+        .cat-head { min-height: 4.6rem; padding-top: 0.85rem; padding-bottom: 0.85rem; }
       }
     </style>
   </head>
@@ -209,6 +244,7 @@
             <span class="cat-num">01</span>
             <span class="cat-text">
               <span class="cat-title">Weddings</span>
+              <span class="cat-hook">One wedding. This is how I tell it.</span>
             </span>
             <span class="cat-count">1 story</span>
             <span class="cat-chev" aria-hidden="true">▾</span>
@@ -240,6 +276,7 @@
             <span class="cat-num">02</span>
             <span class="cat-text">
               <span class="cat-title">City Weddings</span>
+              <span class="cat-hook">Three cities. Three weddings.</span>
             </span>
             <span class="cat-count">3 stories</span>
             <span class="cat-chev" aria-hidden="true">▾</span>
@@ -255,7 +292,7 @@
                     <span class="play">▶ Watch the story</span>
                   </a>
                   <div class="scene-body">
-                    <h3>Boston</h3>
+                    <h3>Boston, Massachusetts</h3>
                   </div>
                 </article>
                 <article class="scene">
@@ -264,7 +301,7 @@
                     <span class="play">▶ Watch the story</span>
                   </a>
                   <div class="scene-body">
-                    <h3>New York · The High Line</h3>
+                    <h3>New York, New York · The High Line</h3>
                   </div>
                 </article>
                 <article class="scene">
@@ -273,7 +310,7 @@
                     <span class="play">▶ Watch the story</span>
                   </a>
                   <div class="scene-body">
-                    <h3>Washington DC</h3>
+                    <h3>Washington, DC</h3>
                   </div>
                 </article>
               </div>
@@ -289,6 +326,7 @@
             <span class="cat-num">03</span>
             <span class="cat-text">
               <span class="cat-title">New Jersey Weddings</span>
+              <span class="cat-hook">Jersey weddings, and one big laugh.</span>
             </span>
             <span class="cat-count">3 stories</span>
             <span class="cat-chev" aria-hidden="true">▾</span>
@@ -338,6 +376,7 @@
             <span class="cat-num">04</span>
             <span class="cat-text">
               <span class="cat-title">Portraits</span>
+              <span class="cat-hook">Portraits, one of them got featured.</span>
             </span>
             <span class="cat-count">3 stories</span>
             <span class="cat-chev" aria-hidden="true">▾</span>
@@ -382,17 +421,42 @@
 
       </div>
 
-      <!-- STORY: a short skit, in his own voice -->
+      <!-- STORY: the road that made the eye, told as a route -->
       <section class="story">
-        <div class="inner">
-          <h2>300+ weddings in.</h2>
-          <p class="skit">
-            <span>I came out of Newark. Brooklyn sharpened me.</span>
-            <span>Greece taught me light. The Caribbean taught me color.</span>
-            <span>Tulum was home for 14 months.</span>
-            <span>Now home is Henderson, North Carolina.</span>
-            <span><strong>One photographer. Every frame mine.</strong></span>
-          </p>
+        <div class="story-panel">
+          <p class="story-kicker">My story</p>
+          <h2>The road made the eye.</h2>
+          <p class="story-lede">The work took me all over the map before I landed here. Every stop taught me something I still use on a wedding day.</p>
+          <ol class="stops">
+            <li class="stop">
+              <span class="stop-label">The start</span>
+              <p>I came out of Newark. Brooklyn sharpened me.</p>
+            </li>
+            <li class="stop">
+              <span class="stop-label">Mexico</span>
+              <p>Cabo San Lucas, Playa del Carmen, Cancun and Merida. Then Tulum, home for 14 months. It taught me patience.</p>
+            </li>
+            <li class="stop">
+              <span class="stop-label">The islands</span>
+              <p>Jamaica, Barbados, the Bahamas and Puerto Rico. Saint Martin, Saint Barths, Anguilla and Turks and Caicos. The Caribbean taught me color.</p>
+            </li>
+            <li class="stop">
+              <span class="stop-label">Europe</span>
+              <p>Greece taught me light. Cyprus, London, Amsterdam and Paris taught me style.</p>
+            </li>
+            <li class="stop">
+              <span class="stop-label">Africa and South America</span>
+              <p>Nigeria, Cameroon and Colombia. Those roads taught me soul.</p>
+            </li>
+            <li class="stop">
+              <span class="stop-label">The cities back home</span>
+              <p>Boston, New York, Washington DC and Atlanta. And all across New Jersey, where this started.</p>
+            </li>
+            <li class="stop stop-home">
+              <span class="stop-label">Home now</span>
+              <p>Now home is Henderson, North Carolina. All of that road comes with me when I shoot your day.</p>
+            </li>
+          </ol>
         </div>
       </section>
 
